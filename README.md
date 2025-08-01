@@ -32,7 +32,7 @@ Follow these steps to get the project up and running on your local machine.
 If you haven't already, clone the project repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/ananta-devs/email-verification.git
 cd email-verification
 ```
 

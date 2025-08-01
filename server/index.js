@@ -15,7 +15,7 @@ const verifiedEmails = new Set(); // email
 const transporter = nodemailer.createTransport({
   service: 'gmail', // e.g., 'gmail', 'outlook', or your SMTP details
   auth: {
-    user: 'noreply.curebooking@gmail.com', // Your email address
+    user: 'verify@example.com', // Your email address
     pass: 'zurn mbvz ewly ztlr',   // Your email password or app-specific password
   },
 });
@@ -35,7 +35,7 @@ app.post('/api/send-verification-email', async (req, res) => {
   const verificationLink = `/verify?token=${token}&email=${email}`;
 
   const mailOptions = {
-    from: 'noreply.curebooking@gmail.com',
+    from: 'verify@example.com',
     to: email,
     subject: 'Verify Your Email Address - company-name',
     html: `
@@ -242,7 +242,7 @@ app.post('/api/send-verification-email', async (req, res) => {
             <a href="${verificationLink}" class="verification-button">Verify Email Address</a>
             
             <div class="security-note">
-              <p><strong>Security Notice:</strong> This verification link will expire in 24 hours for your security. If you didn't create an account with CureBooking, please ignore this email.</p>
+              <p><strong>Security Notice:</strong> This verification link will expire in 24 hours for your security. If you didn't create an account with company-name  this email.</p>
             </div>
             
             <p>If the button above doesn't work, you can copy and paste the following link into your browser:</p>
@@ -251,7 +251,7 @@ app.post('/api/send-verification-email', async (req, res) => {
           
           <!-- Footer -->
           <div class="footer">
-            <p><strong>CureBooking Team</strong></p>
+            <p><strong>company-name Team</strong></p>
             <p>Making healthcare accessible for everyone</p>
             <p>If you have any questions, feel free to <a href="mailto:support@example.com">contact our support team</a></p>
             
